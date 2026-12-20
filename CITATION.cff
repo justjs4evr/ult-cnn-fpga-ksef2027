@@ -6,8 +6,7 @@ authors:
   - family-names: Choi
     given-names: Doyoun
     affiliation: Korean Minjok Leadership Academy
-version: v1.0-ksef2027
-doi: 10.5281/zenodo.25434029
+version: v1.1-ksef2027
 date-released: 2026-12-20
 license: MIT
 repository-code: "https://github.com/justjs4evr/ult-cnn-fpga-ksef2027"

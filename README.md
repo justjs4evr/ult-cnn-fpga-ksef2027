@@ -1,6 +1,6 @@
 # ULT-CNN FPGA Accelerator
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25434029.svg)](https://doi.org/10.5281/zenodo.25434029)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25434028.svg)](https://doi.org/10.5281/zenodo.25434028)
 
 **LLM-assisted RTL design of a CNN inference accelerator on a low-cost FPGA (Sipeed Tang Nano 20K), deployed on a small autonomous vehicle to offload lane-scene inference from a Raspberry Pi.**
 
@@ -28,7 +28,7 @@ A 2,977-parameter dual-input CNN ("ULT CNN", the *dual-input lane CNN* in the pa
 * **Accelerator** – one shared 16×16-bit MAC and one activation memory serve the steering path and then the context path; signed 16-bit weights/activations with per-layer Q-formats, 64-bit accumulator, 2,977 parameters stored as ten `$readmemh` files in block RAM. A frame always takes exactly 632,216 cycles (31.611 ms at 20 MHz).
 * **Link** – stop-and-wait UART 8N1 frames (460,800 bps): 16-byte header + 4,352 bytes of image data + CRC16 (4,370 B). The FPGA returns each result packet to the XIAO on a second UART line (Tang pin 74), which closes the stop-and-wait handshake, and sends the same packet to the Pi over the board's USB serial bridge (pin 69). The 36-byte result carries frame ID, timestamp, cycle count, model ID, raw class, context flags, 32-bit context score and CRC16.
 
-Figures (KSEF 2027 paper v24, Figs. 1–10, Korean labels): [`docs/figures/`](docs/figures/README.md) (design and verification flow, system overview, board and placement, Webots track, preprocessing, accelerator datapath, control sequence, confusion matrix, latency, vehicle). Table numbers in this README refer to the MCSoC 2027 submission (v12).
+Figures (KSEF 2027 paper v27, Figs. 1–6 and Photos 1–2, Korean labels): [`docs/figures/`](docs/figures/README.md) (design and verification flow, system overview, preprocessing, accelerator datapath, confusion matrix, latency, Webots track, vehicle; board and control-sequence figures as supplements). Table numbers in this README refer to the MCSoC 2027 submission (v12).
 
 ## Key results
 
@@ -181,7 +181,7 @@ The training dataset (23,948 Webots images in six classes, hand-labelled, split 
 
 ## Citation
 
-This repository ([`v1.0-ksef2027`](https://github.com/justjs4evr/ult-cnn-fpga-ksef2027/releases/tag/v1.0-ksef2027)) accompanies the KSEF 2027 paper and is archived on Zenodo, DOI [10.5281/zenodo.25434029](https://doi.org/10.5281/zenodo.25434029).
+This repository ([`v1.1-ksef2027`](https://github.com/justjs4evr/ult-cnn-fpga-ksef2027/releases/tag/v1.1-ksef2027)) accompanies the KSEF 2027 paper and is archived on Zenodo, DOI [10.5281/zenodo.25434028](https://doi.org/10.5281/zenodo.25434028) (all versions).
 
 The accompanying paper (submitted to IEEE MCSoC 2027):
 

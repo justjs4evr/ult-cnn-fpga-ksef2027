@@ -1,0 +1,26 @@
+\documentclass[border=0.5mm]{standalone}
+\input{common}
+\definecolor{dotb}{HTML}{93B8CB}
+\definecolor{dotp}{HTML}{A99BBB}
+\definecolor{grid}{HTML}{C9D1D8}
+\begin{document}
+\begin{tikzpicture}[x=0.074mm,y=-0.074mm]
+% ================= 왼쪽: 보드 =================
+\node[anchor=west,ink,font=\fT] at (25,30) {Tang Nano 20K 보드};
+\node[anchor=north west,inner sep=0] at (20,115) {\includegraphics[width=315\dimexpr0.074mm\relax]{board_photo.png}};
+% 핀 73, 74 지시선
+\draw[fpga,line width=0.7pt] (46,183) -- (345,183) -- (345,142) -- (378,142);
+\draw[fpga,line width=0.7pt] (46,218) -- (345,218) -- (345,208) -- (378,208);
+\fill[fpga,draw=white,line width=0.4pt] (46,183) circle (10);
+\fill[fpga,draw=white,line width=0.4pt] (46,218) circle (10);
+\node[anchor=west,fpga,font=\fH] at (385,142) {73\enspace 영상 UART RX};
+\node[anchor=west,fpga,font=\fH] at (385,208) {74\enspace 응답 UART TX};
+\node[anchor=west,ink,font=\fB,align=left] at (387,326) {핀 69\enspace USB 관찰 출력\\[0.6mm]핀 4\enspace\enspace 27 MHz 입력\\[0.6mm]핀 18\enspace 상태 LED};
+% FPGA 패키지
+\draw[fpga,line width=0.8pt,rounded corners=0.6mm] (118,243) rectangle (270,388);
+\node[anchor=west,fpga,font=\fH] at (387,478) {FPGA 패키지};
+\node[anchor=north west,ink,font=\fB,align=left] at (387,500) {GW2AR-LV18\\QN88};
+\node[anchor=west,host,font=\fB] at (30,960) {사진: Sipeed 공식 핀 그림};
+% ================= 오른쪽: 배치도 =================
+\end{tikzpicture}
+\end{document}

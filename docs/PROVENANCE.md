@@ -56,7 +56,7 @@ After these changes: `verification/verify_rtl.py` reproduced **26/26 PASS, 632,2
 
 ## Paper figures (replaced 2026-12-20)
 
-`docs/figures/` holds Figs. 1–10 of the KSEF 2027 paper (v24), copied unchanged from `figs_v/` and `figs/` of its LaTeX bundle, with sources from `figure_sources/`.
+`docs/figures/` holds the figures of the KSEF 2027 paper (v27), copied unchanged from `figs_v/` and `figs/` of its LaTeX bundle, with sources from `figure_sources/`. The files below are byte-identical to those of v24 (release `v1.0-ksef2027`); v27 no longer shows `fig_board.pdf` and `fig_fsm.pdf` and renumbers the rest (see [`figures/README.md`](figures/README.md)). `sources/fig_board_pins.tex` and `.pdf` are new in v27.
 
 | File | SHA-256 |
 |---|---|
