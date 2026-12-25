@@ -181,7 +181,7 @@ The training dataset (23,948 Webots images in six classes, hand-labelled, split 
 
 ## Citation
 
-This repository ([`v1.1-ksef2027`](https://github.com/justjs4evr/ult-cnn-fpga-ksef2027/releases/tag/v1.1-ksef2027)) accompanies the KSEF 2027 paper and is archived on Zenodo, DOI [10.5281/zenodo.25434028](https://doi.org/10.5281/zenodo.25434028) (all versions).
+This repository ([`v1.2-ksef2027`](https://github.com/justjs4evr/ult-cnn-fpga-ksef2027/releases/tag/v1.2-ksef2027)) accompanies the KSEF 2027 paper and is archived on Zenodo, DOI [10.5281/zenodo.25434028](https://doi.org/10.5281/zenodo.25434028) (all versions).
 
 The accompanying paper (submitted to IEEE MCSoC 2027):
 
@@ -196,9 +196,27 @@ The accompanying paper (submitted to IEEE MCSoC 2027):
 
 ## Use of generative AI (생성형 AI 활용 범위)
 
-본 연구의 주제인 LLM 기반 하드웨어 설계·검증을 수행하기 위해, FPGA 추론 회로의 RTL 설계와 수정에는 OpenAI Codex를 주로 사용하였으며, 고정소수점 변환 스크립트, Verilog RTL, 검증·수신·구동 코드의 작성과 수정, 시험 실행과 기록 해석, 변이 시험의 결함 적용에 LLM을 활용하였다. 연구자는 차량의 기능과 이식할 모델을 정의하고 도로 사진의 라벨을 전수 검수했으며, 하드웨어 배선·전원 조작과 LED·차량 주행 관찰을 직접 수행하고, 생성된 모든 코드와 산출 수치를 실행 기록과 대조하여 최종 검증하였다.
+OpenAI Codex (model gpt-6.1-sol, Oct 2026) was the main tool for designing and revising the RTL of the FPGA inference circuit. LLMs were used to write and revise the fixed-point conversion scripts, Verilog RTL, and verification, receiver and driving code; to run tests and interpret their records; and to apply the faults in the mutation test. What the author did is stated separately for each paper, as each paper states it:
 
-To carry out the subject of this study, LLM-based hardware design and verification, OpenAI Codex (model gpt-6.1-sol, Oct 2026) was the main tool for designing and revising the RTL of the FPGA inference circuit. LLMs were used to write and revise the fixed-point conversion scripts, Verilog RTL, and verification, receiver and driving code; to run tests and interpret their records; and to apply the faults in the mutation test. The author defined the vehicle's functions and the model to be ported, reviewed the labels of all road images, personally carried out the hardware wiring and power operation and the observation of the LEDs and vehicle driving, and performed the final verification of all generated code and reported values against the execution records.
+| Author's role (연구자가 한 일) | KSEF 2027 | IEEE MCSoC 2027 |
+|---|:-:|:-:|
+| Specifications / functions (사양·기능 정의) | ✓ the vehicle's functions | ✓ specifications |
+| Model definition (모델 정의) | ✓ the model to be ported | ✓ model |
+| Oracle design (판정 기준 설계) | ✓ | ✓ oracles |
+| Fault-category design (결함 범주 설계) | ✓ | ✓ fault categories |
+| Review of all labels (라벨 전수 검수) | ✓ | — |
+| Hardware wiring and power (하드웨어 배선·전원) | ✓ wiring and power operation | ✓ hardware integration |
+| LED and vehicle observation (LED·차량 관찰) | ✓ | ✓ physical inspection |
+| Checking code and values against execution records (코드·수치를 실행 기록과 대조) | ✓ | — |
+| Statement of responsibility for the content (내용 책임 명시) | — | ✓ full responsibility |
+
+A dash means that paper's disclosure does not state the item. It does not mean the item was done by an LLM.
+
+**IEEE MCSoC 2027.** OpenAI Codex generated the design files and software listed in Section III-D, including the RTL, testbenches, and host and UNO software, and applied the injected faults. The author defined the specifications, model, oracles, and fault categories, and carried out the hardware integration and physical inspection. The author takes full responsibility for the content.
+
+**KSEF 2027.** 본 연구의 주제인 LLM 기반 하드웨어 설계·검증을 수행하기 위해, FPGA 추론 회로의 RTL 설계와 수정에는 OpenAI Codex를 주로 사용하였으며, 고정소수점 변환 스크립트, Verilog RTL, 검증·수신·구동 코드의 작성과 수정, 시험 실행과 기록 해석, 변이 시험의 결함 적용에 LLM을 활용하였다. 연구자는 차량의 기능과 이식할 모델을 정의하고, 각 검증 단계의 판정 기준(오라클)과 결함 범주를 설계했으며, 도로 사진의 라벨을 전수 검수했고, 하드웨어 배선·전원 조작과 LED·차량 주행 관찰을 직접 수행하고, 생성된 모든 코드와 산출 수치를 실행 기록과 대조하여 최종 검증하였다.
+
+To carry out the subject of this study, LLM-based hardware design and verification, OpenAI Codex (model gpt-6.1-sol, Oct 2026) was the main tool for designing and revising the RTL of the FPGA inference circuit. LLMs were used to write and revise the fixed-point conversion scripts, Verilog RTL, and verification, receiver and driving code; to run tests and interpret their records; and to apply the faults in the mutation test. The author defined the vehicle's functions and the model to be ported, designed the oracle for each verification stage and the fault categories, reviewed the labels of all road images, personally carried out the hardware wiring and power operation and the observation of the LEDs and vehicle driving, and performed the final verification of all generated code and reported values against the execution records.
 
 ## License
 
